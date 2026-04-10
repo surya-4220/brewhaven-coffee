@@ -1,0 +1,31 @@
+# Dependencies
+vendor/
+composer.lock
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# AWS credentials — NEVER commit these
+*.pem
+*.key
+aws-credentials*
+
+# OS files
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+error_log
+
+# PHP cache
+*.cache

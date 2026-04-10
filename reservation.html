@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reserve a Table | BrewHaven Coffee</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    .res-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 60px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 48px;
+      align-items: start;
+    }
+    .form-card {
+      background: var(--beige-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-card-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 6px;
+    }
+    .form-card-sub {
+      font-size: 0.875rem;
+      color: var(--text-soft);
+      margin-bottom: 36px;
+    }
+    .form-section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .form-section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+    /* Guest count pills */
+    .guest-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .guest-pill {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      border: 1.5px solid var(--beige-300);
+      background: var(--beige-100);
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--tr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-soft);
+    }
+    .guest-pill:hover { border-color: var(--caramel); color: var(--text-dark); }
+    .guest-pill.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--beige-100);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--espresso);
+      color: var(--beige-100);
+      border: none;
+      border-radius: 100px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--tr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+    }
+    .submit-btn:hover { background: var(--brown-700); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    /* SIDEBAR */
+    .res-sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 16px; }
+    .info-card {
+      background: var(--beige-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .info-card-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--beige-200);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--caramel);
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+    .info-card h3 { font-family: var(--font-serif); font-size: 1.05rem; margin-bottom: 12px; }
+    .info-card p  { font-size: 0.82rem; color: var(--text-soft); line-height: 1.7; }
+    .hours-list { display: flex; flex-direction: column; gap: 8px; }
+    .hour-row  { display: flex; justify-content: space-between; font-size: 0.82rem; }
+    .hour-day  { color: var(--text-soft); }
+    .hour-time { color: var(--text-dark); font-weight: 500; }
+
+    @media(max-width:900px) {
+      .res-layout { grid-template-columns: 1fr; padding: 32px 20px; }
+      .res-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 9h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4V9z" stroke="#E8C882" stroke-width="1.5"/>
+        <path d="M17 11h2a2 2 0 010 4h-2" stroke="#E8C882" stroke-width="1.5"/>
+        <path d="M7 4c0 0 0.5 2 2.5 2S12.5 4 12.5 4" stroke="#E8C882" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-name">Brew<em>Haven</em></span>
+  </a>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="reservation.html" class="active">Reserve</a>
+    <a href="order.html" class="nav-cta">Order Now</a>
+  </nav>
+</header>
+
+<div class="page-hero" style="padding:48px 0 40px;">
+  <div class="section-wrap">
+    <div class="eyebrow">Dine With Us</div>
+    <h1>Book a <em style="font-style:italic;color:var(--caramel);">Table</em></h1>
+    <p>Reserve your favourite spot. We'll have it warm and waiting.</p>
+  </div>
+</div>
+
+<div class="res-layout">
+
+  <!-- FORM -->
+  <div class="form-card reveal">
+    <h2 class="form-card-title">Reserve a Table</h2>
+    <p class="form-card-sub">We hold tables for 15 minutes. For groups of 8+, call us directly.</p>
+
+    <form action="submit_reservation.php" method="POST">
+
+      <div class="form-section-label"><i class="fas fa-users"></i> Number of Guests</div>
+      <div class="guest-pills" id="guest-pills">
+        <button type="button" class="guest-pill" onclick="setGuests(1,this)">1</button>
+        <button type="button" class="guest-pill" onclick="setGuests(2,this)">2</button>
+        <button type="button" class="guest-pill" onclick="setGuests(3,this)">3</button>
+        <button type="button" class="guest-pill" onclick="setGuests(4,this)">4</button>
+        <button type="button" class="guest-pill" onclick="setGuests(5,this)">5</button>
+        <button type="button" class="guest-pill" onclick="setGuests(6,this)">6</button>
+        <button type="button" class="guest-pill" onclick="setGuests(7,this)">7+</button>
+      </div>
+      <input type="hidden" name="guests" id="guests-val" value="" required/>
+
+      <div class="form-section-label"><i class="fas fa-calendar-alt"></i> Date &amp; Time</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" name="date" id="res-date" class="form-control" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time</label>
+          <select name="time" class="form-control" required>
+            <option value="" disabled selected>Select time…</option>
+            <option value="08:00">8:00 am</option>
+            <option value="09:00">9:00 am</option>
+            <option value="10:00">10:00 am</option>
+            <option value="11:00">11:00 am</option>
+            <option value="12:00">12:00 pm</option>
+            <option value="13:00">1:00 pm</option>
+            <option value="14:00">2:00 pm</option>
+            <option value="15:00">3:00 pm</option>
+            <option value="16:00">4:00 pm</option>
+            <option value="17:00">5:00 pm</option>
+            <option value="18:00">6:00 pm</option>
+            <option value="19:00">7:00 pm</option>
+            <option value="20:00">8:00 pm</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-label"><i class="fas fa-user"></i> Your Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" name="name" class="form-control" placeholder="Jane Smith" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" name="phone" class="form-control" placeholder="+44 7700 900000" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" name="email" class="form-control" placeholder="jane@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Special Requests</label>
+        <textarea name="notes" class="form-control" placeholder="Window seat, high chair, any allergies…"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-calendar-check"></i> Confirm Reservation
+      </button>
+
+    </form>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="res-sidebar">
+    <div class="info-card reveal">
+      <div class="info-card-icon"><i class="fas fa-clock"></i></div>
+      <h3>Opening Hours</h3>
+      <div class="hours-list">
+        <div class="hour-row"><span class="hour-day">Mon – Fri</span><span class="hour-time">7:00 am – 9:00 pm</span></div>
+        <div class="hour-row"><span class="hour-day">Saturday</span><span class="hour-time">8:00 am – 9:00 pm</span></div>
+        <div class="hour-row"><span class="hour-day">Sunday</span><span class="hour-time">8:00 am – 8:00 pm</span></div>
+      </div>
+    </div>
+    <div class="info-card reveal reveal-delay-1">
+      <div class="info-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <h3>Find Us</h3>
+      <p>12 Roast Lane<br>London, EC1A 1BB<br><br>Nearest tube: Farringdon (2 min walk)</p>
+    </div>
+    <div class="info-card reveal reveal-delay-2">
+      <div class="info-card-icon"><i class="fas fa-phone"></i></div>
+      <h3>Large Groups</h3>
+      <p>For groups of 8 or more, please call us directly on <a href="tel:02071234567" style="color:var(--caramel);font-weight:500;">020 7123 4567</a> to arrange your booking.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="section-wrap">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2025 BrewHaven Coffee</span>
+      <a href="index.html" style="color:rgba(245,240,230,0.4);">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.getElementById('res-date').min = new Date().toISOString().split('T')[0];
+function setGuests(n, btn) {
+  document.querySelectorAll('.guest-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('guests-val').value = n;
+}
+</script>
+</body>
+</html>

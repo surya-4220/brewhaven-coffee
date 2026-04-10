@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Online | BrewHaven Coffee</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    .order-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 60px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 48px;
+      align-items: start;
+    }
+    /* FORM CARD */
+    .form-card {
+      background: var(--beige-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-card-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 6px;
+    }
+    .form-card-sub {
+      font-size: 0.875rem;
+      color: var(--text-soft);
+      margin-bottom: 36px;
+    }
+    .form-section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .form-section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .item-picker { display: flex; flex-direction: column; gap: 10px; }
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--beige-300);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--tr);
+      background: var(--beige-100);
+    }
+    .item-row:hover { border-color: var(--caramel); background: var(--beige-50); }
+    .item-row.selected {
+      border-color: var(--caramel);
+      background: rgba(196,130,58,0.05);
+    }
+    .item-row input[type=checkbox] { width:18px; height:18px; accent-color:var(--caramel); flex-shrink:0; }
+    .item-row-info { flex:1; }
+    .ir-name { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+    .ir-desc { font-size: 0.75rem; color: var(--text-soft); margin-top: 2px; }
+    .ir-price { font-family: var(--font-serif); font-size: 1rem; color: var(--caramel); white-space: nowrap; }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--beige-300);
+      background: var(--beige-50);
+      color: var(--text-dark);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--tr);
+    }
+    .qty-btn:hover { background: var(--beige-200); border-color: var(--caramel); }
+    .qty-num { font-size: 0.875rem; min-width: 18px; text-align: center; font-weight: 500; }
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--espresso);
+      color: var(--beige-100);
+      border: none;
+      border-radius: 100px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--tr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+    }
+    .submit-btn:hover { background: var(--brown-700); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    /* ORDER SUMMARY SIDEBAR */
+    .order-sidebar { position: sticky; top: 90px; }
+    .summary-card {
+      background: var(--beige-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-empty {
+      text-align: center;
+      padding: 32px 0;
+      color: var(--text-faint);
+      font-size: 0.875rem;
+    }
+    .summary-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+    .si-name  { color: var(--text-dark); }
+    .si-price { color: var(--caramel); font-family: var(--font-serif); }
+    .summary-total {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .st-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft); }
+    .st-amount { font-family: var(--font-serif); font-size: 1.8rem; color: var(--text-dark); }
+    .info-box {
+      background: var(--beige-200);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .info-box i { color: var(--caramel); margin-top: 2px; flex-shrink: 0; }
+    .info-box p { font-size: 0.8rem; color: var(--text-soft); line-height: 1.5; }
+
+    @media(max-width:900px) {
+      .order-layout { grid-template-columns: 1fr; padding: 32px 20px; }
+      .order-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 9h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4V9z" stroke="#E8C882" stroke-width="1.5"/>
+        <path d="M17 11h2a2 2 0 010 4h-2" stroke="#E8C882" stroke-width="1.5"/>
+        <path d="M7 4c0 0 0.5 2 2.5 2S12.5 4 12.5 4" stroke="#E8C882" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-name">Brew<em>Haven</em></span>
+  </a>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="reservation.html">Reserve</a>
+    <a href="order.html" class="nav-cta active">Order Now</a>
+  </nav>
+</header>
+
+<div class="page-hero" style="padding:48px 0 40px;">
+  <div class="section-wrap">
+    <div class="eyebrow">Skip the Queue</div>
+    <h1>Order <em style="font-style:italic;color:var(--caramel);">Online</em></h1>
+    <p>Select your items, customise, and collect at the counter in 10–15 minutes.</p>
+  </div>
+</div>
+
+<div class="order-layout">
+
+  <!-- FORM -->
+  <div>
+    <div class="form-card">
+      <h2 class="form-card-title">Place Your Order</h2>
+      <p class="form-card-sub">Fill in your details and choose your items below.</p>
+
+      <form action="submit_order.php" method="POST" id="order-form">
+
+        <div class="form-section-label"><i class="fas fa-user"></i> Your Details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Jane Smith" required minlength="2"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" name="phone" class="form-control" placeholder="+44 7700 900000" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" name="email" class="form-control" placeholder="jane@example.com" required/>
+        </div>
+
+        <div class="form-section-label"><i class="fas fa-mug-hot"></i> Choose Items</div>
+        <div class="item-picker" id="item-picker">
+
+          <div class="item-row" onclick="toggleItem(this,'flat_white',380)">
+            <input type="checkbox" name="items[]" value="flat_white"/>
+            <div class="item-row-info">
+              <div class="ir-name">Flat White</div>
+              <div class="ir-desc">Ristretto shots, silky micro-foamed milk</div>
+            </div>
+            <span class="ir-price">£3.80</span>
+            <div class="qty-ctrl" onclick="event.stopPropagation()">
+              <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-num">1</span>
+              <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+
+          <div class="item-row" onclick="toggleItem(this,'cold_brew_caramel',450)">
+            <input type="checkbox" name="items[]" value="cold_brew_caramel"/>
+            <div class="item-row-info">
+              <div class="ir-name">Salted Caramel Cold Brew</div>
+              <div class="ir-desc">18-hour steep, salted caramel cream</div>
+            </div>
+            <span class="ir-price">£4.50</span>
+            <div class="qty-ctrl" onclick="event.stopPropagation()">
+              <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-num">1</span>
+              <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+
+          <div class="item-row" onclick="toggleItem(this,'oat_latte',420)">
+            <input type="checkbox" name="items[]" value="oat_latte"/>
+            <div class="item-row-info">
+              <div class="ir-name">Oat Latte</div>
+              <div class="ir-desc">Double espresso, steamed oat milk</div>
+            </div>
+            <span class="ir-price">£4.20</span>
+            <div class="qty-ctrl" onclick="event.stopPropagation()">
+              <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-num">1</span>
+              <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+
+          <div class="item-row" onclick="toggleItem(this,'butter_croissant',290)">
+            <input type="checkbox" name="items[]" value="butter_croissant"/>
+            <div class="item-row-info">
+              <div class="ir-name">Butter Croissant</div>
+              <div class="ir-desc">Fresh-baked, all-butter, golden</div>
+            </div>
+            <span class="ir-price">£2.90</span>
+            <div class="qty-ctrl" onclick="event.stopPropagation()">
+              <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-num">1</span>
+              <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+
+          <div class="item-row" onclick="toggleItem(this,'banana_bread',320)">
+            <input type="checkbox" name="items[]" value="banana_bread"/>
+            <div class="item-row-info">
+              <div class="ir-name">Banana Bread</div>
+              <div class="ir-desc">Moist, walnut, hint of cinnamon</div>
+            </div>
+            <span class="ir-price">£3.20</span>
+            <div class="qty-ctrl" onclick="event.stopPropagation()">
+              <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-num">1</span>
+              <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="form-section-label"><i class="fas fa-sliders-h"></i> Preferences</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Milk Choice</label>
+            <select name="milk" class="form-control">
+              <option value="whole">Whole Milk</option>
+              <option value="oat">Oat Milk</option>
+              <option value="almond">Almond Milk</option>
+              <option value="soy">Soy Milk</option>
+              <option value="skimmed">Skimmed Milk</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Size</label>
+            <select name="size" class="form-control">
+              <option value="medium">Medium (Regular)</option>
+              <option value="small">Small</option>
+              <option value="large">Large</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Special Instructions</label>
+          <textarea name="notes" class="form-control" placeholder="Extra hot, no sugar, extra shot..."></textarea>
+        </div>
+
+        <input type="hidden" name="total_pence" id="total-pence" value="0"/>
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-shopping-bag"></i>
+          Place Order · <span id="btn-total">£0.00</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="order-sidebar">
+    <div class="summary-card">
+      <div class="summary-title">Your Order</div>
+      <div id="summary-empty" class="summary-empty">
+        <i class="fas fa-shopping-bag" style="font-size:1.6rem;margin-bottom:10px;display:block;"></i>
+        No items selected yet
+      </div>
+      <div id="summary-items" class="summary-items" style="display:none;"></div>
+      <div id="summary-total" class="summary-total" style="display:none;">
+        <span class="st-label">Total</span>
+        <span class="st-amount" id="total-display">£0.00</span>
+      </div>
+      <div class="info-box">
+        <i class="fas fa-clock"></i>
+        <p>Ready to collect in <strong>10–15 minutes</strong>. Show your order reference at the counter.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="section-wrap">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2025 BrewHaven Coffee</span>
+      <a href="index.html" style="color:rgba(245,240,230,0.4);">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const itemPrices = {};
+const itemNames  = {
+  flat_white:'Flat White', cold_brew_caramel:'Cold Brew Caramel',
+  oat_latte:'Oat Latte', butter_croissant:'Butter Croissant', banana_bread:'Banana Bread'
+};
+const itemBase = { flat_white:380, cold_brew_caramel:450, oat_latte:420, butter_croissant:290, banana_bread:320 };
+
+function toggleItem(row, key, pricePence) {
+  const cb = row.querySelector('input[type=checkbox]');
+  cb.checked = !cb.checked;
+  row.classList.toggle('selected', cb.checked);
+  const qty = parseInt(row.querySelector('.qty-num').textContent);
+  if (cb.checked) {
+    itemPrices[key] = pricePence * qty;
+  } else {
+    delete itemPrices[key];
+  }
+  updateSummary();
+}
+
+function changeQty(btn, delta) {
+  const row = btn.closest('.item-row');
+  const num = row.querySelector('.qty-num');
+  const cb  = row.querySelector('input[type=checkbox]');
+  let q = Math.max(1, parseInt(num.textContent) + delta);
+  num.textContent = q;
+  if (cb.checked) {
+    itemPrices[cb.value] = itemBase[cb.value] * q;
+    updateSummary();
+  }
+}
+
+function updateSummary() {
+  const total = Object.values(itemPrices).reduce((a,b) => a+b, 0);
+  const fmt   = v => '£' + (v/100).toFixed(2);
+  document.getElementById('total-pence').value = total;
+  document.getElementById('total-display').textContent = fmt(total);
+  document.getElementById('btn-total').textContent = fmt(total);
+
+  const keys = Object.keys(itemPrices);
+  const emptyEl  = document.getElementById('summary-empty');
+  const itemsEl  = document.getElementById('summary-items');
+  const totalEl  = document.getElementById('summary-total');
+
+  if (keys.length === 0) {
+    emptyEl.style.display = 'block';
+    itemsEl.style.display = 'none';
+    totalEl.style.display = 'none';
+  } else {
+    emptyEl.style.display = 'none';
+    itemsEl.style.display = 'flex';
+    totalEl.style.display = 'flex';
+    itemsEl.innerHTML = keys.map(k =>
+      `<div class="summary-item"><span class="si-name">${itemNames[k]}</span><span class="si-price">${fmt(itemPrices[k])}</span></div>`
+    ).join('');
+  }
+}
+</script>
+</body>
+</html>

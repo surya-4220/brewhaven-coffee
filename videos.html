@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coffee Preparation Videos | BrewHaven Coffee</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M3 9h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4V9z" stroke="#E8C882" stroke-width="1.5"/>
+        <path d="M17 11h2a2 2 0 010 4h-2" stroke="#E8C882" stroke-width="1.5"/>
+        <path d="M7 4c0 0 0.5 2 2.5 2S12.5 4 12.5 4" stroke="#E8C882" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-name">Brew<em>Haven</em></span>
+  </a>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="videos.html" class="active">Videos</a>
+    <a href="reservation.html">Reserve</a>
+    <a href="order.html" class="nav-cta">Order Now</a>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="section-wrap">
+    <div class="eyebrow">Coffee Preparation</div>
+    <h1>Watch the <em style="font-style:italic;color:var(--caramel);">craft</em></h1>
+    <p>From bean to cup — watch our baristas walk you through every technique, step by step.</p>
+  </div>
+</div>
+
+<!-- VIDEO PLAYER LAYOUT -->
+<div class="video-layout">
+
+  <!-- MAIN PLAYER COLUMN -->
+  <div class="video-main">
+
+    <!-- VIDEO PLAYER -->
+    <div class="video-wrap">
+      <!--
+        ═══════════════════════════════════════════════════════════
+        HOW TO USE WITH AWS S3 + CLOUDFRONT
+        ───────────────────────────────────────────────────────────
+        1. Upload your .mp4 files to S3:
+             s3://your-bucket/brewhaven/videos/video-espresso.mp4
+             s3://your-bucket/brewhaven/videos/video-latte-art.mp4
+             s3://your-bucket/brewhaven/videos/video-cold-brew.mp4
+             s3://your-bucket/brewhaven/videos/video-pour-over.mp4
+             s3://your-bucket/brewhaven/videos/video-roasting.mp4
+
+        2. Set CDN_DOMAIN in config.php to your CloudFront domain.
+
+        3. The CDN constant in the JS below (const CDN = '...')
+           must match your CloudFront distribution URL.
+
+        4. Videos auto-play in sequence. When one ends, the next
+           starts automatically. Mark as done to advance manually.
+        ═══════════════════════════════════════════════════════════
+      -->
+      <video
+        id="main-video"
+        controls
+        controlsList="nodownload"
+        preload="metadata"
+        onended="onVideoEnd()"
+        style="display:none;"
+      ></video>
+
+      <!-- Placeholder shown before first play -->
+      <div class="video-placeholder" id="vid-placeholder" onclick="startFirstVideo()">
+        <div class="video-play-btn"><i class="fas fa-play"></i></div>
+        <p id="placeholder-title">Pulling the Perfect Espresso Shot</p>
+        <p class="vp-cdn" id="placeholder-cdn">Loading from CloudFront CDN...</p>
+      </div>
+    </div>
+
+    <!-- VIDEO INFO -->
+    <div class="video-info">
+      <div class="video-meta">
+        <span class="video-badge" id="vid-num">Video 1 of 5</span>
+        <span class="video-badge" id="vid-category">Espresso</span>
+        <span class="video-badge" id="vid-duration"><i class="fas fa-clock" style="margin-right:4px;font-size:0.65rem;"></i>8:24</span>
+      </div>
+      <h2 id="vid-title">Pulling the Perfect Espresso Shot</h2>
+      <p id="vid-desc">Master the fundamentals — grind size, tamping pressure, extraction time, and how to read your shot. This foundational technique underpins every espresso-based drink we serve at BrewHaven.</p>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="video-controls">
+      <button class="vc-btn vc-prev" id="btn-prev" onclick="prevVideo()" disabled>
+        <i class="fas fa-chevron-left"></i> Previous
+      </button>
+      <button class="vc-btn vc-done" onclick="markDone()">
+        <i class="fas fa-check"></i> Mark Complete
+      </button>
+      <button class="vc-btn vc-next" id="btn-next" onclick="nextVideo()">
+        Next <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-label">
+        <span>Series Progress</span>
+        <span id="prog-pct">0%</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="prog-fill" style="width:0%;"></div>
+      </div>
+    </div>
+
+  </div><!-- /video-main -->
+
+  <!-- SIDEBAR PLAYLIST -->
+  <div class="video-sidebar">
+    <div class="playlist-head">
+      <h3><i class="fas fa-list" style="color:var(--caramel);margin-right:8px;"></i>Video Series</h3>
+      <span id="sidebar-prog">0 / 5 done</span>
+    </div>
+    <div class="playlist-body" id="playlist"></div>
+  </div>
+
+</div><!-- /video-layout -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="section-wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">BrewHaven</span>
+        <p>A warm corner of the world, crafted with love and single-origin beans.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="order.html">Order Online</a>
+        <a href="reservation.html">Book a Table</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <a>Mon – Fri: 7am – 9pm</a>
+        <a>Sat – Sun: 8am – 9pm</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@brewhaven.co.uk">hello@brewhaven.co.uk</a>
+        <a href="tel:02071234567">020 7123 4567</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 BrewHaven Coffee</span>
+      <span>Videos hosted on AWS S3 + CloudFront</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   CLOUDFRONT CDN BASE URL
+   Replace with your actual CloudFront distribution domain.
+   Videos must be uploaded to S3 at:
+     s3://your-bucket/brewhaven/videos/<filename>.mp4
+═══════════════════════════════════════════════════════════════ */
+const CDN = 'https://d1c9a1gsc59qdh.cloudfront.net/brewhaven/videos';
+
+/* ─── VIDEO DATA ─────────────────────────────────────────────── */
+const videos = [
+  {
+    title:    'Pulling the Perfect Espresso Shot',
+    category: 'Espresso',
+    duration: '8:24',
+    src:      `${CDN}/video-espresso.mp4`,
+    desc:     'Master the fundamentals — grind size, tamping pressure, extraction time, and how to read your shot. This foundational technique underpins every espresso-based drink we serve at BrewHaven.',
+  },
+  {
+    title:    'Latte Art Masterclass',
+    category: 'Milk & Art',
+    duration: '12:15',
+    src:      `${CDN}/video-latte-art.mp4`,
+    desc:     'From stretching milk to pouring a perfect rosette — our head barista walks you through the micro-foam technique, jug angle, and flow control that turns a latte into a little piece of art.',
+  },
+  {
+    title:    '18-Hour Cold Brew Method',
+    category: 'Cold Brew',
+    duration: '10:40',
+    src:      `${CDN}/video-cold-brew.mp4`,
+    desc:     'Cold brew isn\'t just about patience — it\'s about ratio, water temperature, grind size, and filtration. Watch how we prepare our signature 18-hour cold steep from start to finish.',
+  },
+  {
+    title:    'V60 Pour Over — Step by Step',
+    category: 'Filter Coffee',
+    duration: '15:30',
+    src:      `${CDN}/video-pour-over.mp4`,
+    desc:     'The V60 demands precision — bloom time, pour rate, water temperature, and total brew time. Follow along as we break down each variable and brew a flawless single-origin V60.',
+  },
+  {
+    title:    'Small-batch Coffee Roasting',
+    category: 'Roasting',
+    duration: '18:00',
+    src:      `${CDN}/video-roasting.mp4`,
+    desc:     'Go behind the scenes at our roastery. Watch how we profile a new Ethiopia Yirgacheffe on our 12kg drum roaster — first crack, development time, and how roast level changes flavour.',
+  },
+];
+
+let currentIdx = 0;
+const done = new Set();
+
+/* ─── RENDER PLAYLIST ────────────────────────────────────────── */
+function renderPlaylist() {
+  const pl = document.getElementById('playlist');
+  pl.innerHTML = videos.map((v, i) => `
+    <div class="playlist-item ${i === currentIdx ? 'active' : ''} ${done.has(i) ? 'done' : ''}"
+         onclick="loadVideo(${i})" id="pi-${i}">
+      <i class="pi-icon fas ${done.has(i) ? 'fa-check-circle' : i === currentIdx ? 'fa-play-circle' : 'fa-circle'}"
+         style="font-size:${done.has(i)||i===currentIdx?'1rem':'0.7rem'};"></i>
+      <div class="pi-body">
+        <div class="pi-title">${v.title}</div>
+        <div class="pi-meta">
+          <span class="pi-dur"><i class="fas fa-clock" style="font-size:0.62rem;margin-right:3px;"></i>${v.duration}</span>
+          <span class="pi-status ${done.has(i) ? 'st-done' : i === currentIdx ? 'st-playing' : 'st-pending'}">
+            ${done.has(i) ? 'Done' : i === currentIdx ? 'Playing' : 'Up next'}
+          </span>
+        </div>
+      </div>
+      <span class="pi-num">${String(i + 1).padStart(2, '0')}</span>
+    </div>`).join('');
+}
+
+/* ─── LOAD A VIDEO ───────────────────────────────────────────── */
+function loadVideo(idx) {
+  currentIdx = idx;
+  const v   = videos[idx];
+  const vid = document.getElementById('main-video');
+  const ph  = document.getElementById('vid-placeholder');
+
+  vid.src = v.src;
+  vid.style.display = 'block';
+  ph.style.display  = 'none';
+  vid.load();
+  vid.play().catch(() => {
+    // Autoplay blocked — show placeholder with updated title
+    vid.style.display = 'none';
+    ph.style.display  = 'flex';
+    document.getElementById('placeholder-title').textContent = v.title;
+    document.getElementById('placeholder-cdn').textContent   = v.src;
+  });
+
+  document.getElementById('vid-title').textContent    = v.title;
+  document.getElementById('vid-desc').textContent     = v.desc;
+  document.getElementById('vid-num').textContent      = `Video ${idx + 1} of ${videos.length}`;
+  document.getElementById('vid-category').textContent = v.category;
+  document.getElementById('vid-duration').innerHTML   = `<i class="fas fa-clock" style="margin-right:4px;font-size:0.65rem;"></i>${v.duration}`;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').disabled = idx === videos.length - 1;
+
+  renderPlaylist();
+  updateProgress();
+
+  // Scroll active item into view in sidebar
+  const el = document.getElementById(`pi-${idx}`);
+  if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+/* ─── START FIRST VIDEO (placeholder click) ──────────────────── */
+function startFirstVideo() {
+  loadVideo(0);
+}
+
+/* ─── MARK DONE & AUTO-ADVANCE ───────────────────────────────── */
+function markDone() {
+  done.add(currentIdx);
+  renderPlaylist();
+  updateProgress();
+  if (currentIdx < videos.length - 1) {
+    nextVideo();
+  }
+}
+
+/* ─── ON VIDEO END — auto-advance ────────────────────────────── */
+function onVideoEnd() {
+  done.add(currentIdx);
+  renderPlaylist();
+  updateProgress();
+  if (currentIdx < videos.length - 1) {
+    // Small delay so user sees the completion before next starts
+    setTimeout(() => nextVideo(), 1200);
+  }
+}
+
+function nextVideo() { if (currentIdx < videos.length - 1) loadVideo(currentIdx + 1); }
+function prevVideo() { if (currentIdx > 0)                 loadVideo(currentIdx - 1); }
+
+/* ─── PROGRESS ───────────────────────────────────────────────── */
+function updateProgress() {
+  const pct = Math.round((done.size / videos.length) * 100);
+  document.getElementById('prog-pct').textContent     = pct + '%';
+  document.getElementById('prog-fill').style.width    = pct + '%';
+  document.getElementById('sidebar-prog').textContent = `${done.size} / ${videos.length} done`;
+}
+
+/* ─── INIT ───────────────────────────────────────────────────── */
+// Pre-fill placeholder with first video title and CDN path
+document.getElementById('placeholder-title').textContent = videos[0].title;
+document.getElementById('placeholder-cdn').textContent   = videos[0].src;
+renderPlaylist();
+</script>
+</body>
+</html>

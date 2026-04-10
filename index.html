@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BrewHaven Coffee — Crafted with Soul</title>
+  <meta name="description" content="Specialty coffee, fresh pastries, and warm spaces. Order online or book a table at BrewHaven Coffee."/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, var(--beige-200) 0%, var(--beige-100) 60%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--caramel), transparent);
+      opacity: 0.4;
+    }
+    /* Decorative coffee rings */
+    .hero .ring-1 { width:340px; height:340px; top:-80px; right:30px; opacity:0.5; }
+    .hero .ring-2 { width:200px; height:200px; bottom:60px; left:40px; opacity:0.3; }
+    .hero .ring-3 { width:120px; height:120px; top:50%; right:52%; opacity:0.2; }
+
+    .hero-left {
+      padding: 80px 60px 80px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+    .hero-tagline em {
+      font-style: italic;
+      color: var(--caramel);
+      font-weight: 300;
+    }
+    .hero-tagline strong {
+      font-weight: 600;
+      display: block;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 44px;
+      font-weight: 300;
+    }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+    .hero-stats {
+      display: flex;
+      gap: 44px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--espresso);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Coffee cup illustration */
+    .hero-right {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+    }
+    .hero-image-wrap {
+      position: relative;
+      width: 480px;
+      max-width: 100%;
+    }
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 200px 200px 120px 120px;
+      object-fit: cover;
+      box-shadow: var(--shadow-lg);
+      display: block;
+      background: var(--beige-300);
+      /* Fallback CSS illustration when no image */
+      background: linear-gradient(160deg, #E8D5B7 0%, #D4BA90 40%, #C4A070 100%);
+    }
+    /* CSS Coffee Mug inside hero if no photo */
+    .mug-illustration {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mug-body {
+      width: 160px;
+      height: 140px;
+      background: var(--beige-50);
+      border-radius: 12px 12px 30px 30px;
+      position: relative;
+      box-shadow: inset 0 6px 20px rgba(44,21,3,0.08), 0 12px 40px rgba(44,21,3,0.15);
+    }
+    .mug-body::before {
+      content: '';
+      position: absolute;
+      right: -32px;
+      top: 22px;
+      width: 32px;
+      height: 56px;
+      border: 8px solid var(--beige-50);
+      border-left: none;
+      border-radius: 0 40px 40px 0;
+      box-shadow: 4px 2px 12px rgba(44,21,3,0.08);
+    }
+    .mug-coffee {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      height: 80px;
+      background: linear-gradient(180deg, #5C3010 0%, #3C1F0A 100%);
+      border-radius: 6px 6px 20px 20px;
+    }
+    .mug-foam {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      height: 24px;
+      background: var(--beige-100);
+      border-radius: 50%;
+      opacity: 0.9;
+    }
+    .mug-saucer {
+      width: 200px;
+      height: 18px;
+      background: var(--beige-50);
+      border-radius: 50%;
+      box-shadow: 0 8px 24px rgba(44,21,3,0.12);
+    }
+    .steam {
+      position: absolute;
+      top: -30px;
+      display: flex;
+      gap: 14px;
+    }
+    .steam-line {
+      width: 3px;
+      height: 28px;
+      background: linear-gradient(180deg, transparent, rgba(196,130,58,0.35));
+      border-radius: 100px;
+      animation: steam 2s ease-in-out infinite;
+    }
+    .steam-line:nth-child(2) { animation-delay: 0.4s; height:22px; }
+    .steam-line:nth-child(3) { animation-delay: 0.8s; height:32px; }
+    @keyframes steam {
+      0%,100% { opacity:0.4; transform: translateY(0) scaleX(1); }
+      50%      { opacity:0.8; transform: translateY(-8px) scaleX(0.6); }
+    }
+
+    .hero-badge-floating {
+      position: absolute;
+      bottom: 60px;
+      left: -20px;
+      background: var(--beige-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hbf-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--espresso);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1.1rem;
+    }
+    .hbf-text strong { display: block; font-size: 0.9rem; color: var(--text-dark); font-weight:600; }
+    .hbf-text span   { font-size: 0.75rem; color: var(--text-soft); }
+
+    .hero-badge-floating-2 {
+      position: absolute;
+      top: 60px;
+      right: -10px;
+      background: var(--espresso);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hbf2-num  { font-family: var(--font-serif); font-size: 1.8rem; color: var(--gold); font-weight:300; }
+    .hbf2-text { font-size: 0.75rem; color: rgba(245,240,230,0.65); }
+
+    /* ── MARQUEE STRIP ── */
+    .marquee-strip {
+      background: var(--espresso);
+      padding: 14px 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 36px;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(245,240,230,0.55);
+      flex-shrink: 0;
+    }
+    .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--caramel); }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ── INTRO SECTION ── */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .intro-text h2 { margin-bottom: 20px; }
+    .intro-text p  { margin-bottom: 28px; }
+    .intro-features { display: flex; flex-direction: column; gap: 20px; }
+    .intro-feature {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--beige-50);
+      border: 1px solid var(--border);
+      transition: var(--tr);
+    }
+    .intro-feature:hover { box-shadow: var(--shadow-md); transform: translateX(6px); }
+    .if-icon {
+      width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+      background: var(--beige-200);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--caramel); font-size: 1.1rem;
+    }
+    .if-text h4 { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; color: var(--text-dark); }
+    .if-text p  { font-size: 0.83rem; color: var(--text-soft); line-height: 1.5; }
+
+    /* Intro visual — coffee beans illustration */
+    .intro-visual {
+      position: relative;
+      aspect-ratio: 4/5;
+    }
+    .intro-main-img {
+      width: 85%;
+      height: 85%;
+      border-radius: 200px 200px 80px 80px;
+      background: linear-gradient(160deg, var(--beige-300) 0%, var(--beige-400) 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    /* Inner texture */
+    .intro-main-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35) 0%, transparent 60%),
+        radial-gradient(circle at 70% 80%, rgba(44,21,3,0.1) 0%, transparent 50%);
+    }
+    .intro-main-img::after {
+      content: 'SPECIALTY\ACOFFEE';
+      white-space: pre;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: rgba(44,21,3,0.18);
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .intro-card-float {
+      position: absolute;
+      right: 0;
+      bottom: 40px;
+      background: var(--beige-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-md);
+      min-width: 180px;
+    }
+    .icf-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 8px; letter-spacing:2px; }
+    .icf-text  { font-size: 0.8rem; color: var(--text-soft); }
+    .icf-num   { font-family: var(--font-serif); font-size: 2rem; font-weight: 300; color: var(--text-dark); }
+
+    /* ── MENU SECTION ── */
+    .menu-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .menu-card {
+      background: var(--beige-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--tr);
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-md);
+    }
+    .menu-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--beige-200) 0%, var(--beige-300) 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* CSS coffee illustration per card */
+    .menu-card-img .card-coffee-icon {
+      font-size: 4rem;
+      opacity: 0.35;
+    }
+    .menu-card-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.4) 0%, transparent 70%);
+    }
+    .menu-card-body { padding: 24px; }
+    .menu-card-top  { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+    .menu-card-name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; color: var(--text-dark); }
+    .menu-card-price{ font-family: var(--font-serif); font-size: 1.2rem; color: var(--caramel); }
+    .menu-card-desc { font-size: 0.845rem; color: var(--text-soft); line-height: 1.65; margin-bottom: 16px; }
+    .menu-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.68rem;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: var(--beige-200);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      letter-spacing: 0.03em;
+    }
+    .tag-popular { background: rgba(212,168,83,0.15); color: var(--caramel); border-color: rgba(212,168,83,0.25); }
+    .tag-vegan   { background: rgba(100,160,80,0.12); color: #4a8a30;  border-color: rgba(100,160,80,0.2); }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-section {
+      background: var(--espresso);
+      padding: 100px 0;
+      overflow: hidden;
+    }
+    .testimonial-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .testimonial-text h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem,4vw,3.8rem);
+      font-weight: 300;
+      color: var(--beige-100);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .testimonial-text h2 em { color: var(--gold); font-style: italic; }
+    .testimonial-text p { color: rgba(245,240,230,0.55); line-height: 1.8; }
+    .testimonials-list { display: flex; flex-direction: column; gap: 16px; }
+    .testimonial-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .tc-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 3px; margin-bottom: 10px; }
+    .tc-quote { font-family: var(--font-serif); font-size: 1.05rem; font-style: italic; color: rgba(245,240,230,0.8); line-height: 1.6; margin-bottom: 14px; }
+    .tc-author { font-size: 0.78rem; color: rgba(245,240,230,0.4); letter-spacing: 0.04em; }
+
+    /* ── RESERVE STRIP ── */
+    .reserve-strip {
+      background: linear-gradient(135deg, var(--beige-300) 0%, var(--beige-200) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .reserve-strip::before {
+      content: '';
+      position: absolute;
+      right: -100px;
+      top: -100px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      border: 1px solid rgba(196,130,58,0.12);
+    }
+    .reserve-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: center;
+    }
+    .reserve-inner h2 { font-size: clamp(2rem,4vw,3rem); font-weight: 300; margin-bottom: 12px; }
+    .reserve-inner p  { color: var(--text-soft); font-size: 1rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero          { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right    { display: none; }
+      .hero-left     { padding: 60px 24px; }
+      .intro-grid    { grid-template-columns: 1fr; gap: 48px; }
+      .intro-visual  { display: none; }
+      .testimonial-inner { grid-template-columns: 1fr; }
+      .reserve-inner { grid-template-columns: 1fr; }
+      .menu-section-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 9h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4V9z" stroke="#E8C882" stroke-width="1.5"/>
+        <path d="M17 11h2a2 2 0 010 4h-2" stroke="#E8C882" stroke-width="1.5"/>
+        <path d="M7 4c0 0 0.5 2 2.5 2S12.5 4 12.5 4" stroke="#E8C882" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-name">Brew<em>Haven</em></span>
+  </a>
+  <nav class="site-nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="videos.html">Videos</a>
+    <a href="#about">About</a>
+    <a href="reservation.html">Reserve</a>
+    <a href="order.html" class="nav-cta">Order Now</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="coffee-ring ring-1"></div>
+  <div class="coffee-ring ring-2"></div>
+  <div class="coffee-ring ring-3"></div>
+
+  <div class="hero-left">
+    <div class="eyebrow reveal">Specialty Coffee Shop</div>
+    <h1 class="hero-tagline reveal reveal-delay-1">
+      Every cup<br>a <em>quiet</em>
+      <strong>moment.</strong>
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      Slow-brewed single-origins, house-baked pastries, and a warm corner of the world that's entirely yours.
+    </p>
+    <div class="hero-cta reveal reveal-delay-3">
+      <a href="order.html" class="btn btn-dark"><i class="fas fa-shopping-bag"></i> Order Online</a>
+      <a href="reservation.html" class="btn btn-outline"><i class="fas fa-calendar"></i> Book a Table</a>
+    </div>
+    <div class="hero-stats reveal reveal-delay-4">
+      <div>
+        <div class="hero-stat-num">24+</div>
+        <div class="hero-stat-label">Coffee Origins</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4.9★</div>
+        <div class="hero-stat-label">Guest Rating</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">7–9</div>
+        <div class="hero-stat-label">Open Daily</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-wrap">
+      <div class="hero-photo" style="background:none;overflow:hidden;">
+        <img src="images/hero-coffee.jpg" alt="Fresh coffee at BrewHaven"
+             style="width:100%;height:100%;object-fit:cover;display:block;"
+             onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=\'mug-illustration\'><div style=\'position:relative;\'><div class=\'steam\'><div class=\'steam-line\'></div><div class=\'steam-line\'></div><div class=\'steam-line\'></div></div><div class=\'mug-body\'><div class=\'mug-coffee\'><div class=\'mug-foam\'></div></div></div></div><div class=\'mug-saucer\'></div><p style=\'font-family:var(--font-serif);font-size:.9rem;font-style:italic;color:rgba(44,21,3,.4);margin-top:16px;\'>specialty coffee</p></div>'"/>
+      </div>
+
+      <div class="hero-badge-floating">
+        <div class="hbf-icon"><i class="fas fa-leaf"></i></div>
+        <div class="hbf-text">
+          <strong>Direct Trade</strong>
+          <span>Ethically sourced</span>
+        </div>
+      </div>
+
+      <div class="hero-badge-floating-2">
+        <div class="hbf2-num">3y</div>
+        <div class="hbf2-text">Serving the<br>community</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Ethiopia Yirgacheffe <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Colombia Huila <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Guatemala Antigua <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kenya AA <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Brazil Cerrado <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Panama Geisha <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Freshly Roasted Weekly <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Single Origin Specialty <span class="marquee-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Ethiopia Yirgacheffe <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Colombia Huila <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Guatemala Antigua <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kenya AA <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Brazil Cerrado <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Panama Geisha <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Freshly Roasted Weekly <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Single Origin Specialty <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT / INTRO -->
+<section id="about" class="section-pad">
+  <div class="section-wrap">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <div class="eyebrow reveal">Our Philosophy</div>
+        <h2 class="reveal reveal-delay-1">A passion for<br>the <em style="font-style:italic;color:var(--caramel);">perfect</em> cup</h2>
+        <p class="reveal reveal-delay-2" style="margin-bottom:16px;">
+          BrewHaven was born from a simple belief — that great coffee changes your day.
+          We source beans directly from farms, roast weekly in small batches,
+          and brew with precision that borders on obsession.
+        </p>
+        <p class="reveal reveal-delay-2" style="margin-bottom:36px;">
+          Every cup is a quiet ritual. A pause in a busy day. A moment entirely yours.
+        </p>
+        <div class="intro-features">
+          <div class="intro-feature reveal reveal-delay-1">
+            <div class="if-icon"><i class="fas fa-route"></i></div>
+            <div class="if-text">
+              <h4>Direct Trade Sourcing</h4>
+              <p>We work directly with farmers in Ethiopia, Colombia, and Guatemala — fair prices, full traceability.</p>
+            </div>
+          </div>
+          <div class="intro-feature reveal reveal-delay-2">
+            <div class="if-icon"><i class="fas fa-fire-alt"></i></div>
+            <div class="if-text">
+              <h4>Small-batch Roasted</h4>
+              <p>Roasted weekly on our 12kg drum roaster. Always fresh — you can taste the difference.</p>
+            </div>
+          </div>
+          <div class="intro-feature reveal reveal-delay-3">
+            <div class="if-icon"><i class="fas fa-seedling"></i></div>
+            <div class="if-text">
+              <h4>Community &amp; Planet</h4>
+              <p>10% of profits fund reforestation in our coffee-growing regions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="intro-visual">
+        <div class="intro-main-img" style="background:none;">
+          <img src="images/about-barista.jpg" alt="Barista crafting coffee"
+               style="width:100%;height:100%;object-fit:cover;display:block;border-radius:200px 200px 80px 80px;"
+               onerror="this.style.display='none'"/>
+        </div>
+        <div class="intro-card-float reveal">
+          <div class="icf-stars">★★★★★</div>
+          <div class="icf-num">4.9</div>
+          <div class="icf-text">from 800+ reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- MENU PREVIEW -->
+<section class="section-pad">
+  <div class="section-wrap">
+    <div class="menu-section-head">
+      <div>
+        <div class="eyebrow reveal">From Our Menu</div>
+        <h2 class="reveal reveal-delay-1">Crafted to<br><em style="font-style:italic;color:var(--caramel);">perfection</em></h2>
+      </div>
+      <a href="menu.html" class="btn btn-outline reveal">View Full Menu <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="menu-grid">
+
+      <a href="menu.html" class="menu-card reveal">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#EDE0C8,#D4BA90);">
+          <img src="images/menu-flat-white.jpg" alt="Flat White" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.innerHTML+='<i class=\'fas fa-mug-hot card-coffee-icon\' style=\'color:var(--brown-600);\'></i>'"/>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Signature Flat White</span>
+            <span class="menu-card-price">£3.80</span>
+          </div>
+          <p class="menu-card-desc">Ristretto shots with silky micro-foamed whole milk. Our most-loved morning ritual.</p>
+          <div class="menu-card-tags">
+            <span class="tag tag-popular">★ Most Popular</span>
+            <span class="tag">Espresso</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="menu.html" class="menu-card reveal reveal-delay-1">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#D4E8E0,#B0D4C8);">
+          <img src="images/menu-cold-brew.jpg" alt="Cold Brew" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.innerHTML+='<i class=\'fas fa-snowflake card-coffee-icon\' style=\'color:#4a8a6a;\'></i>'"/>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Cold Brew Caramel</span>
+            <span class="menu-card-price">£4.50</span>
+          </div>
+          <p class="menu-card-desc">18-hour cold-steeped single origin topped with salted caramel cream.</p>
+          <div class="menu-card-tags">
+            <span class="tag tag-popular">★ Best Seller</span>
+            <span class="tag">Cold Brew</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="menu.html" class="menu-card reveal reveal-delay-2">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#EDD9B8,#E8C890);">
+          <img src="images/menu-croissant.jpg" alt="Butter Croissant" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.innerHTML+='<i class=\'fas fa-bread-slice card-coffee-icon\' style=\'color:#9a6a20;\'></i>'"/>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Butter Croissant</span>
+            <span class="menu-card-price">£2.90</span>
+          </div>
+          <p class="menu-card-desc">French all-butter croissant, baked fresh every morning at 6am. Crisp, golden, perfect.</p>
+          <div class="menu-card-tags">
+            <span class="tag">Fresh Baked</span>
+            <span class="tag">Pastry</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="menu.html" class="menu-card reveal reveal-delay-3">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#D8E8D0,#C0D4B4);">
+          <img src="images/menu-matcha.jpg" alt="Matcha Oat Latte" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.innerHTML+='<i class=\'fas fa-leaf card-coffee-icon\' style=\'color:#3d6a30;\'></i>'"/>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Matcha Oat Latte</span>
+            <span class="menu-card-price">£4.20</span>
+          </div>
+          <p class="menu-card-desc">Ceremonial-grade matcha whisked with steamed oat milk and a touch of honey.</p>
+          <div class="menu-card-tags">
+            <span class="tag tag-vegan">Vegan</span>
+            <span class="tag">Tea</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section">
+  <div class="section-wrap">
+    <div class="testimonial-inner">
+      <div class="testimonial-text reveal">
+        <div class="eyebrow" style="color:var(--gold-light);">What Guests Say</div>
+        <h2>
+          A cup that<br>feels like <em>home.</em>
+        </h2>
+        <p style="margin-top:20px;">
+          Over 800 five-star reviews from guests who keep coming back —
+          morning commuters, remote workers, weekend wanderers.
+        </p>
+        <div style="margin-top:36px;">
+          <a href="order.html" class="btn btn-caramel" style="border:none;">
+            <i class="fas fa-shopping-bag"></i> Order Now
+          </a>
+        </div>
+      </div>
+      <div class="testimonials-list reveal reveal-delay-2">
+        <div class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"The flat white here has ruined every other café for me. I don't know what they do differently, but I've stopped trying to find out."</p>
+          <div class="tc-author">SARAH M. · REGULAR SINCE 2022</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"Found this place on a rainy Tuesday. The croissant was still warm. The coffee was perfect. I've been back every week since."</p>
+          <div class="tc-author">JAMES T. · FARRINGDON</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"Best cold brew in London. Full stop. The salted caramel one is something else entirely."</p>
+          <div class="tc-author">PRIYA K. · GOOGLE REVIEW</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY PREVIEW -->
+<section class="section-pad" style="background:var(--beige-200);">
+  <div class="section-wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div class="eyebrow reveal">Life at BrewHaven</div>
+        <h2 class="reveal reveal-delay-1">A glimpse into<br><em style="font-style:italic;color:var(--caramel);">our world</em></h2>
+      </div>
+      <a href="gallery.html" class="btn btn-outline reveal">Full Gallery <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" onclick="window.location.href='gallery.html'">
+        <img src="images/photo-gallery-1.jpg" alt="BrewHaven Coffee"/>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="window.location.href='gallery.html'">
+        <img src="images/photo-gallery-2.jpg" alt="BrewHaven Coffee"/>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="window.location.href='gallery.html'">
+        <img src="images/photo-gallery-3.jpg" alt="BrewHaven Coffee"/>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="window.location.href='gallery.html'">
+        <img src="images/photo-gallery-4.jpg" alt="BrewHaven Coffee"/>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="window.location.href='gallery.html'">
+        <img src="images/photo-gallery-5.jpg" alt="BrewHaven Coffee"/>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="window.location.href='gallery.html'">
+        <img src="images/photo-gallery-6.jpg" alt="BrewHaven Coffee"/>
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO TEASER -->
+<section class="section-pad">
+  <div class="section-wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div class="eyebrow reveal">Coffee Preparation</div>
+        <h2 class="reveal reveal-delay-1">Watch the<br><em style="font-style:italic;color:var(--caramel);">craft</em> in action</h2>
+        <p class="reveal reveal-delay-2" style="max-width:480px;margin-top:12px;">From pulling the perfect espresso shot to mastering latte art — watch our baristas at work.</p>
+      </div>
+      <a href="videos.html" class="btn btn-outline reveal">Watch All Videos <i class="fas fa-play"></i></a>
+    </div>
+    <!-- Video teaser cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;" class="reveal">
+      <a href="videos.html" style="text-decoration:none;">
+        <div style="background:var(--beige-50);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;transition:var(--tr);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 20px 60px rgba(44,21,3,0.14)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="aspect-ratio:16/9;background:linear-gradient(135deg,var(--brown-700),var(--espresso));display:flex;align-items:center;justify-content:center;position:relative;">
+            <div style="width:52px;height:52px;border-radius:50%;background:rgba(196,130,58,0.2);border:2px solid var(--caramel);display:flex;align-items:center;justify-content:center;color:var(--caramel);font-size:1.2rem;"><i class="fas fa-play"></i></div>
+            <span style="position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,0.55);color:#fff;font-size:0.68rem;padding:2px 8px;border-radius:4px;">8:24</span>
+          </div>
+          <div style="padding:16px;"><p style="font-family:var(--font-serif);font-size:1rem;color:var(--text-dark);margin-bottom:4px;">Pulling the Perfect Espresso</p><p style="font-size:0.75rem;color:var(--text-soft);">Espresso Fundamentals</p></div>
+        </div>
+      </a>
+      <a href="videos.html" style="text-decoration:none;">
+        <div style="background:var(--beige-50);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;transition:var(--tr);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 20px 60px rgba(44,21,3,0.14)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#4a2208,#2a1004);display:flex;align-items:center;justify-content:center;position:relative;">
+            <div style="width:52px;height:52px;border-radius:50%;background:rgba(196,130,58,0.2);border:2px solid var(--caramel);display:flex;align-items:center;justify-content:center;color:var(--caramel);font-size:1.2rem;"><i class="fas fa-play"></i></div>
+            <span style="position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,0.55);color:#fff;font-size:0.68rem;padding:2px 8px;border-radius:4px;">12:15</span>
+          </div>
+          <div style="padding:16px;"><p style="font-family:var(--font-serif);font-size:1rem;color:var(--text-dark);margin-bottom:4px;">Latte Art Masterclass</p><p style="font-size:0.75rem;color:var(--text-soft);">Milk & Art Techniques</p></div>
+        </div>
+      </a>
+      <a href="videos.html" style="text-decoration:none;">
+        <div style="background:var(--beige-50);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;transition:var(--tr);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 20px 60px rgba(44,21,3,0.14)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#1a3a2a,#0d1f14);display:flex;align-items:center;justify-content:center;position:relative;">
+            <div style="width:52px;height:52px;border-radius:50%;background:rgba(196,130,58,0.2);border:2px solid var(--caramel);display:flex;align-items:center;justify-content:center;color:var(--caramel);font-size:1.2rem;"><i class="fas fa-play"></i></div>
+            <span style="position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,0.55);color:#fff;font-size:0.68rem;padding:2px 8px;border-radius:4px;">10:40</span>
+          </div>
+          <div style="padding:16px;"><p style="font-family:var(--font-serif);font-size:1rem;color:var(--text-dark);margin-bottom:4px;">18-Hour Cold Brew Method</p><p style="font-size:0.75rem;color:var(--text-soft);">Cold Brew Preparation</p></div>
+        </div>
+      </a>
+      <a href="videos.html" style="text-decoration:none;">
+        <div style="background:var(--beige-50);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;transition:var(--tr);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 20px 60px rgba(44,21,3,0.14)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#3a2010,#1a0a00);display:flex;align-items:center;justify-content:center;position:relative;">
+            <div style="width:52px;height:52px;border-radius:50%;background:rgba(196,130,58,0.2);border:2px solid var(--caramel);display:flex;align-items:center;justify-content:center;color:var(--caramel);font-size:1.2rem;"><i class="fas fa-play"></i></div>
+            <span style="position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,0.55);color:#fff;font-size:0.68rem;padding:2px 8px;border-radius:4px;">15:30</span>
+          </div>
+          <div style="padding:16px;"><p style="font-family:var(--font-serif);font-size:1rem;color:var(--text-dark);margin-bottom:4px;">V60 Pour Over Guide</p><p style="font-size:0.75rem;color:var(--text-soft);">Filter Coffee Methods</p></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE STRIP -->
+<section class="reserve-strip">
+  <div class="section-wrap">
+    <div class="reserve-inner">
+      <div class="reveal">
+        <div class="eyebrow">Reserve a Table</div>
+        <h2>Grab your<br>favourite spot.</h2>
+        <p>Book ahead for your morning meeting, weekend brunch, or a quiet solo brew.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <a href="reservation.html" class="btn btn-dark" style="font-size:1rem;padding:16px 36px;">
+          <i class="fas fa-calendar-check"></i> Book a Table
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="section-wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">BrewHaven</span>
+        <p>A warm corner of the world, crafted with love and single-origin beans. Find us at 12 Roast Lane, London EC1A 1BB.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <a href="menu.html">Our Menu</a>
+        <a href="order.html">Order Online</a>
+        <a href="reservation.html">Book a Table</a>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <a>Mon – Fri: 7am – 9pm</a>
+        <a>Saturday: 8am – 9pm</a>
+        <a>Sunday: 8am – 8pm</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@brewhaven.co.uk">hello@brewhaven.co.uk</a>
+        <a href="tel:02071234567">020 7123 4567</a>
+        <a>12 Roast Lane, EC1A</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 BrewHaven Coffee — All Rights Reserved</span>
+      <span>Hosted on AWS · Built with ☕</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
